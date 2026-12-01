@@ -2755,14 +2755,13 @@
     }
   ],
   "checks": {
-    "ranAt": "2026-11-29",
+    "ranAt": "2026-12-01",
     "brokenLinks": [
       "seaworthy",
       "fives",
       "dragos",
       "peche",
-      "blue-crab",
-      "arnauds",
+      "antoines",
       "deanies",
       "coterie",
       "poseidon",
