@@ -1,152 +1,152 @@
 {
   "superior": {
     "hash": "07aa8a8a2c1e3ccf",
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "posted": false
   },
   "seaworthy": {
     "hash": "84ae93f101da6868",
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "posted": true
   },
   "blue-crab": {
     "hash": "9457bb0a7f9ab9e0",
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "posted": false
   },
   "dragos": {
-    "hash": "ec48ab6ee413e876",
-    "checked": "2026-12-02",
-    "posted": false
+    "hash": "8af4a9527f1a5557",
+    "checked": "2026-12-03",
+    "posted": true
   },
   "antoines": {
-    "hash": "40b4cab319436e0a",
-    "checked": "2026-12-02",
+    "hash": "27760c1d883cc5dd",
+    "checked": "2026-12-03",
     "posted": false
   },
   "holywater": {
-    "hash": "44b98acbff444572",
-    "checked": "2026-12-02",
+    "hash": "38f21c432e853e13",
+    "checked": "2026-12-03",
     "posted": false
   },
   "luke": {
     "hash": "81aeddfec0398517",
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "posted": true
   },
   "bourbon-house": {
     "hash": "97f87ad3b8a3516b",
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "posted": true
   },
   "felix-lakefront": {
     "hash": "e62f953781d77a9f",
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "posted": true
   },
   "felix": {
-    "hash": "e09718576817f362",
-    "checked": "2026-12-02",
+    "hash": "2ac945fcd55a2b3e",
+    "checked": "2026-12-03",
     "posted": false
   },
   "mrb": {
     "hash": "7b8b35f7a2b59d96",
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "posted": false
   },
   "fives": {
     "hash": "e52058c9316d2e32",
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "posted": true
   },
   "mr-eds": {
     "hash": "cb06ac82d0fe366e",
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "posted": false
   },
   "red-fish": {
-    "hash": "2a5fc52706ac6ac3",
-    "checked": "2026-12-02",
+    "hash": "b1e795fda24ee5d4",
+    "checked": "2026-12-03",
     "posted": false
   },
   "desire": {
-    "hash": "cf98b3aa216b36b7",
-    "checked": "2026-12-02",
+    "hash": "bf81b9b2402bd436",
+    "checked": "2026-12-03",
     "posted": false
   },
   "apothecary": {
     "hash": "20cc8a1155d49074",
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "posted": true
   },
   "creole-cookery": {
     "hash": "ba332f43edc881b1",
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "posted": false
   },
   "oceana": {
-    "hash": "d0ddbadf1da3c562",
-    "checked": "2026-12-02",
+    "hash": "adb956baf3acdd1f",
+    "checked": "2026-12-03",
     "posted": true
   },
   "chemin": {
     "hash": "3efc8fa119af4e65",
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "posted": false
   },
   "royal-house": {
     "hash": "c0b44b9dfd63bea7",
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "posted": false
   },
   "trenasse": {
-    "hash": "b8d9213c39bcde0d",
-    "checked": "2026-12-02",
+    "hash": "e09307753b4a7d4d",
+    "checked": "2026-12-03",
     "posted": true
   },
   "peche": {
-    "hash": "3c4eb60668b8abf6",
-    "checked": "2026-12-02",
+    "hash": "ecc1805efe85b40d",
+    "checked": "2026-12-03",
     "posted": false
   },
   "marias": {
     "hash": "3dcbf20711b7c13d",
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "posted": true
   },
   "sidecar": {
     "hash": "750b952b8a9cb51e",
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "posted": true
   },
   "basin": {
     "hash": "4946975df074daf3",
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "posted": false
   },
   "pascal": {
     "hash": "7f18fce52c365329",
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "posted": true
   },
   "cooter": {
     "hash": "791d1d070dea000c",
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "posted": true
   },
   "pigeon-whale": {
     "hash": "ea1696319b27855b",
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "posted": true
   },
   "salted-pearl": {
     "hash": "66e043c3ca130c9f",
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "posted": false
   },
   "monday": {
     "hash": "f95264c32d7eaa09",
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "posted": false
   },
   "porgys": {
@@ -156,57 +156,57 @@
   },
   "boil": {
     "hash": "5f07e7ebd0f4342b",
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "posted": false
   },
   "neyows": {
-    "hash": "da589749712e7762",
-    "checked": "2026-12-02",
+    "hash": "75e7fd00e015e124",
+    "checked": "2026-12-03",
     "posted": false
   },
   "revolution": {
     "hash": "55c38bb5c1010e53",
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "posted": true
   },
   "galliers": {
     "hash": "6274aae5ff49ee51",
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "posted": true
   },
   "arnauds": {
     "hash": "e4a443bb479352c6",
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "posted": false
   },
   "mosquito": {
-    "hash": "d94b11b3635055e8",
-    "checked": "2026-12-02",
+    "hash": "ed7ee6cbd9fc1c53",
+    "checked": "2026-12-03",
     "posted": false
   },
   "bon-temps": {
     "hash": "90f4978db160e5f5",
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "posted": false
   },
   "deanies": {
     "hash": "62176d8d8617b297",
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "posted": true
   },
   "saffron": {
     "hash": "5bec2f524d6472d1",
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "posted": false
   },
   "clancys": {
     "hash": "fa1ed1631934e8ab",
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "posted": false
   },
   "galatoires": {
     "hash": "5c193b6992e89ca7",
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "posted": false
   },
   "otis": {
@@ -225,8 +225,8 @@
     "posted": false
   },
   "seawitch": {
-    "hash": "43fd99e41e25543c",
-    "checked": "2026-12-02",
+    "hash": "29deb04c7f50899d",
+    "checked": "2026-12-03",
     "posted": true
   }
 }
