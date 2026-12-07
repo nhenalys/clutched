@@ -12,6 +12,10 @@ TILE = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
 PHOTON = {"features": [
     {"geometry": {"coordinates": [-90.0715, 29.9511]}, "properties": {"name": "Canal Street", "city": "New Orleans", "state": "Louisiana"}},
 ]}
+# Dish prices read from menu sites (not the restaurant's own): the card must never show them.
+OTHER_SITE_PRICES = {v["name"].upper(): [i["price"] for i in (v.get("menu") or {}).get("items", []) if str(i.get("price", "")).startswith("$")]
+    for v in _json.loads((_pl.Path(__file__).parent.parent / "src" / "deals.json").read_text())["venues"]
+    if (v.get("menu") or {}).get("checkedFrom") != "restaurant" and (v.get("menu") or {}).get("items")}
 fails = []
 def check(cond, msg):
     print(("PASS " if cond else "FAIL ") + msg)
@@ -54,9 +58,8 @@ with sync_playwright() as p:
     check("Open now" in first, "pick says whether it's open and until when")
     price_texts = page.locator(".mf-price").all_inner_texts()
     check(len(price_texts) == VENUES and all(t.strip() for t in price_texts), "every spot shows a price, market price or 'See menu'")
-    check(not any("See menu" in t for t in price_texts), "no spot is left at 'See menu': unknown prices are estimated")
-    check(any(t.startswith("~$") and "est." in t for t in price_texts), "estimated prices show ~ and est.")
-    check(any(t.startswith("$") for t in price_texts), "real posted prices show without ~")
+    check(not any("~" in t or "est." in t for t in price_texts), "no estimated prices: only prices the restaurant posts")
+    check(any("$" in t for t in price_texts), "real posted prices are shown")
     badge = page.locator(".mf-verified").inner_text()
     check("Verified" in badge or "Freshness check" in badge, f"freshness guarantee is shown ({badge})")
     check("MRB BAR" in page.locator(".mf").inner_text().upper(), "MRB is listed")
@@ -86,6 +89,9 @@ with sync_playwright() as p:
     check(page.locator(".mf-fab").count() == 0, "map button steps aside while a card is open")
     page.wait_for_timeout(900)
     page.screenshot(path=f"{OUT}/m5-detail.png")
+    if name1 in OTHER_SITE_PRICES:
+        sheet_text = page.locator(".mf-sheet").inner_text()
+        check(not any(p in sheet_text for p in OTHER_SITE_PRICES[name1]), f"{name1}: prices copied from a menu site stay hidden")
     page.locator(".mf-sheet-close").click()
     page.wait_for_timeout(200)
     check(page.locator(".mf-sheet").count() == 0, "× closes the card")

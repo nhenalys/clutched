@@ -584,7 +584,6 @@ function PriceTag({ r }: { r: Ranked }) {
     <span className={`mf-price mf-price-${p.kind}`}>
       {p.text}
       {p.kind === "happy" && <small> happy hour</small>}
-      {p.kind === "estimate" && <small> est.</small>}
     </span>
   )
 }
@@ -752,8 +751,12 @@ function weekHours(v: Venue) {
 function Detail({ r, saved, onClose, onShare, onSave }: { r: Ranked; saved: boolean; onClose: () => void; onShare: () => void; onSave: () => void }) {
   const v = r.venue
   const hours = weekHours(v)
-  const menuPrice = formatMenuPrice(v.menu)
-  const grill = v.menu?.chargrilled
+  // Prices only ever come from the restaurant's own menu; ones copied from menu sites stay hidden.
+  const own = v.menu?.checkedFrom === "restaurant" ? v.menu : undefined
+  const menuPrice = formatMenuPrice(own)
+  const raw = own?.raw
+  const grill = own?.chargrilled
+  const usd = (n: number) => (Number.isInteger(n) ? `$${n}` : `$${n.toFixed(2)}`)
   const closeRef = useRef<HTMLButtonElement>(null)
   useEffect(() => closeRef.current?.focus(), [])
   return (
@@ -798,38 +801,26 @@ function Detail({ r, saved, onClose, onShare, onSave }: { r: Ranked; saved: bool
         <div className="mf-sheet-box">
           <h3>Prices</h3>
           {v.price != null && v.start && <p>Happy hour: {v.deal}</p>}
-          {v.menu?.raw?.half != null || v.menu?.raw?.dozen != null ? (
+          {raw && (raw.each != null || raw.half != null || raw.dozen != null) && (
             <p>
-              Raw: {[v.menu.raw.half != null && `$${v.menu.raw.half} for 6`, v.menu.raw.dozen != null && `$${v.menu.raw.dozen} a dozen`].filter(Boolean).join(" · ")}
+              Raw: {[raw.each != null && `${usd(raw.each)} each`, raw.half != null && `${usd(raw.half)} for 6`, raw.dozen != null && `${usd(raw.dozen)} a dozen`].filter(Boolean).join(" · ")}
             </p>
-          ) : (
-            menuPrice && <p>Raw: {menuPrice}</p>
           )}
           {grill && (grill.half != null || grill.dozen != null) && (
-            <p>Chargrilled: {[grill.half != null && `$${grill.half} for 6`, grill.dozen != null && `$${grill.dozen} a dozen`].filter(Boolean).join(" · ")}</p>
+            <p>Chargrilled: {[grill.half != null && `${usd(grill.half)} for 6`, grill.dozen != null && `${usd(grill.dozen)} a dozen`].filter(Boolean).join(" · ")}</p>
           )}
           {v.menu?.market && <p>Market price (changes daily)</p>}
-          {v.menu?.items && v.menu.items.length > 0 && (
+          {own?.items && own.items.length > 0 && (
             <ul className="mf-sheet-items">
-              {v.menu.items.map((it) => (
+              {own.items.map((it) => (
                 <li key={it.name}>
                   <span>{it.name}</span> <b>{it.price}</b>
                 </li>
               ))}
             </ul>
           )}
-          {v.menu?.checked && (
-            <p className="mf-sheet-checked">
-              Checked {v.menu.checked}
-              {v.menu.checkedFrom === "other site" ? " (from a menu site, not the restaurant's own)" : ""}
-            </p>
-          )}
-          {r.price.kind === "estimate" && (
-            <p className="mf-sheet-est">
-              About {r.price.text.replace("~", "")} (estimate, {r.price.basis}). Not posted online, so call to confirm.
-            </p>
-          )}
-          {!menuPrice && !v.menu?.market && !(v.price != null && v.start) && r.price.kind !== "estimate" && !v.priceLabel && <p>Prices not posted online.</p>}
+          {own?.checked && <p className="mf-sheet-checked">Checked {own.checked} on the restaurant's own menu</p>}
+          {!menuPrice && !v.menu?.market && !(v.price != null && v.start) && !v.priceLabel && <p>Prices not posted online. Call to ask.</p>}
           {v.menu?.url && (
             <a className="mf-link" href={v.menu.url} target="_blank" rel="noreferrer">
               See menu ↗
