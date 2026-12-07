@@ -92,3 +92,12 @@ Goal: a tourist finds an oyster spot in under 60 seconds.
 - [x] "Prices" / "Hours" headings; dark mode switch (remembered, follows phone)
 - [x] Contrast (light + dark), axe (light + dark), 320px header, keyboard, e2e
 
+
+## 2026-12-07 — every known issue
+- [x] Folded in moystermoi PR #27 (real prices only, no ~estimates); kept Le Bon Temps' "Free on Fridays" label
+- [x] Superior happy hour: $7.50 raw half dozen, $15 dozen, daily 4–6:30 (its own home page; was $1.50 each)
+- [x] Red Fish Grill happy hour: $25 half dozen Grand Isle Jewel with a mini Moët, daily 3–6 (its own happy-hour menu; the $13 half dozen isn't there)
+- [x] Basin hours: Tue–Thu 3–9 pm (its location page; Tue/Wed were "closed")
+- [x] New `hhUnconfirmed`: a happy hour gone from the restaurant's own page shows "call to confirm" right away (Salted Pearl, Desire); the daily check clears it when the page shows it again
+- [x] Detail card hides dish prices copied from menu sites (Deanie's, Clancy's, Salted Pearl showed them)
+- [ ] Still needs a phone call or Nhen: Boil, Creole Cookery and Monday happy hours (only on Where Y'at; already shown as "call to confirm"); Acme Iberville shell recycling; the Nov call list above

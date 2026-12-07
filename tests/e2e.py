@@ -12,6 +12,10 @@ TILE = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
 PHOTON = {"features": [
     {"geometry": {"coordinates": [-90.0715, 29.9511]}, "properties": {"name": "Canal Street", "city": "New Orleans", "state": "Louisiana"}},
 ]}
+# Dish prices read from menu sites (not the restaurant's own): the card must never show them.
+OTHER_SITE_PRICES = {v["name"].upper(): [i["price"] for i in (v.get("menu") or {}).get("items", []) if str(i.get("price", "")).startswith("$")]
+    for v in _json.loads((_pl.Path(__file__).parent.parent / "src" / "deals.json").read_text())["venues"]
+    if (v.get("menu") or {}).get("checkedFrom") != "restaurant" and (v.get("menu") or {}).get("items")}
 fails = []
 def check(cond, msg):
     print(("PASS " if cond else "FAIL ") + msg)
@@ -85,6 +89,9 @@ with sync_playwright() as p:
     check(page.locator(".mf-fab").count() == 0, "map button steps aside while a card is open")
     page.wait_for_timeout(900)
     page.screenshot(path=f"{OUT}/m5-detail.png")
+    if name1 in OTHER_SITE_PRICES:
+        sheet_text = page.locator(".mf-sheet").inner_text()
+        check(not any(p in sheet_text for p in OTHER_SITE_PRICES[name1]), f"{name1}: prices copied from a menu site stay hidden")
     page.locator(".mf-sheet-close").click()
     page.wait_for_timeout(200)
     check(page.locator(".mf-sheet").count() == 0, "× closes the card")

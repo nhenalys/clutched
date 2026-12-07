@@ -288,7 +288,8 @@
       "pages": [
         "https://neworleansroyal.sonesta.com/wp-content/uploads/2025/09/Desire-Lunch-Dinner-Menu-6.25.pdf",
         "https://sonesta.bynder.com/asset/7e478f75-dce0-4a15-b303-db6b3fe770a7/The-Royal-Sonesta-New-Orleans-Desire-Oyster-Bar-Restaurant-Lunch-and-Dinner-Menu.pdf"
-      ]
+      ],
+      "hhUnconfirmed": true
     },
     {
       "id": "otis",
@@ -757,9 +758,9 @@
         "raw",
         "chargrilled"
       ],
-      "price": 13,
+      "price": 25,
       "unit": "half-dozen",
-      "deal": "$13 half dozen Grand Isle Jewel raw, or $25 with a mini Moët",
+      "deal": "$25 half dozen Grand Isle Jewel raw with a mini Moët",
       "days": [
         0,
         1,
@@ -780,9 +781,9 @@
         "11:00-23:00",
         "10:00-23:00"
       ],
-      "note": "",
-      "source": "https://www.redfishgrill.com/menus/happy-hour",
-      "verified": "2026-11-09",
+      "note": "Happy hour is in the Oyster Bar.",
+      "source": "https://redfishgrill.com/menus/happy-hour",
+      "verified": "2026-12-07",
       "lat": 29.95406,
       "lng": -90.06978,
       "geocoded": "census",
@@ -1465,15 +1466,15 @@
       "hours": [
         "11:00-21:00",
         "11:00-21:00",
-        "closed",
-        "closed",
+        "15:00-21:00",
+        "15:00-21:00",
         "15:00-21:00",
         "11:00-21:00",
         "11:00-21:00"
       ],
       "note": "Mondays all day, with any menu item.",
       "source": "https://www.basinneworleans.com/location",
-      "verified": "2026-11-17",
+      "verified": "2026-12-07",
       "menu": {
         "url": "https://www.basinneworleans.com/copy-of-menu",
         "items": [
@@ -1617,9 +1618,9 @@
       "lat": 29.9264,
       "lng": -90.10122,
       "geocoded": "census",
-      "price": 1.5,
-      "unit": "each",
-      "deal": "$1.50 raw oysters",
+      "price": 7.5,
+      "unit": "half-dozen",
+      "deal": "$7.50 raw half dozen, $15 dozen",
       "days": [
         0,
         1,
@@ -1640,9 +1641,9 @@
         "11:00-22:00",
         "11:00-22:00"
       ],
-      "note": "Happy hour price from Nhen; the site posts the times only.",
-      "source": "https://superiorseafoodnola.com/about/",
-      "verified": "2026-11-17",
+      "note": "Happy hour prices from the restaurant's home page (Dec 7).",
+      "source": "https://superiorseafoodnola.com/",
+      "verified": "2026-12-07",
       "menu": {
         "url": "https://superiorseafoodnola.com/dinner/",
         "checked": "2026-12-06",
@@ -1958,7 +1959,7 @@
         "11:00-22:00",
         "11:00-22:00"
       ],
-      "note": "",
+      "note": "St. Roch Market's happenings page stopped listing the $1 oysters (checked Dec 7). Call to confirm.",
       "source": "https://www.strochmarket.com/happenings",
       "verified": "2026-11-17",
       "menu": {
@@ -1983,7 +1984,8 @@
         "via": "CRCL",
         "source": "https://crcl.org/osrp-restaurants",
         "checked": "2026-11-30"
-      }
+      },
+      "hhUnconfirmed": true
     },
     {
       "id": "porgys",

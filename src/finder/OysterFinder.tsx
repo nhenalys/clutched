@@ -751,9 +751,11 @@ function weekHours(v: Venue) {
 function Detail({ r, saved, onClose, onShare, onSave }: { r: Ranked; saved: boolean; onClose: () => void; onShare: () => void; onSave: () => void }) {
   const v = r.venue
   const hours = weekHours(v)
-  const menuPrice = formatMenuPrice(v.menu)
-  const raw = v.menu?.raw
-  const grill = v.menu?.chargrilled
+  // Prices only ever come from the restaurant's own menu; ones copied from menu sites stay hidden.
+  const own = v.menu?.checkedFrom === "restaurant" ? v.menu : undefined
+  const menuPrice = formatMenuPrice(own)
+  const raw = own?.raw
+  const grill = own?.chargrilled
   const usd = (n: number) => (Number.isInteger(n) ? `$${n}` : `$${n.toFixed(2)}`)
   const closeRef = useRef<HTMLButtonElement>(null)
   useEffect(() => closeRef.current?.focus(), [])
@@ -808,21 +810,16 @@ function Detail({ r, saved, onClose, onShare, onSave }: { r: Ranked; saved: bool
             <p>Chargrilled: {[grill.half != null && `${usd(grill.half)} for 6`, grill.dozen != null && `${usd(grill.dozen)} a dozen`].filter(Boolean).join(" · ")}</p>
           )}
           {v.menu?.market && <p>Market price (changes daily)</p>}
-          {v.menu?.items && v.menu.items.length > 0 && (
+          {own?.items && own.items.length > 0 && (
             <ul className="mf-sheet-items">
-              {v.menu.items.map((it) => (
+              {own.items.map((it) => (
                 <li key={it.name}>
                   <span>{it.name}</span> <b>{it.price}</b>
                 </li>
               ))}
             </ul>
           )}
-          {v.menu?.checked && (
-            <p className="mf-sheet-checked">
-              Checked {v.menu.checked}
-              {v.menu.checkedFrom === "other site" ? " (from a menu site, not the restaurant's own)" : ""}
-            </p>
-          )}
+          {own?.checked && <p className="mf-sheet-checked">Checked {own.checked} on the restaurant's own menu</p>}
           {!menuPrice && !v.menu?.market && !(v.price != null && v.start) && !v.priceLabel && <p>Prices not posted online. Call to ask.</p>}
           {v.menu?.url && (
             <a className="mf-link" href={v.menu.url} target="_blank" rel="noreferrer">

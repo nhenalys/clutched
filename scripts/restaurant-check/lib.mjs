@@ -184,6 +184,7 @@ export function applyResult(venue, r, today, pageUrl) {
       delete v.hhUnposted
     }
     v.source = h.url // the restaurant's own page is the proof from now on
+    delete v.hhUnconfirmed // its own page shows the happy hour again
     confirmed = true
   } else if (!v.start) {
     // No timed happy hour to keep fresh: reading the menu is the confirmation.

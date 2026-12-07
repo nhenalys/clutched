@@ -321,12 +321,12 @@ test("hours-unknown places sit with closed ones: never in the top three, ranked 
 })
 
 // ---- real prices only (no estimates) and the freshness guarantee ----
-import { priceTag, freshness } from "./logic.ts"
+import { priceTag, freshness, freshen } from "./logic.ts"
 
-test("no price is ever a guess: every tag is a posted price, market price, a posted dish or 'See menu'", () => {
+test("no price is ever a guess: every tag is a posted price, market price, a posted dish, the restaurant's own deal label or 'See menu'", () => {
   for (const v of data.venues as Venue[]) {
     const tag = priceTag(v, { state: "none" } as never)
-    assert.ok(["menu", "market", "dish", "none"].includes(tag.kind), `${v.name}: ${tag.kind}`)
+    assert.ok(["menu", "market", "dish", "label", "none"].includes(tag.kind), `${v.name}: ${tag.kind}`)
     assert.doesNotMatch(tag.text, /~|est\.|typical/i, `${v.name} shows an estimate`)
     if (tag.kind === "menu") assert.equal(v.menu?.checkedFrom, "restaurant", `${v.name}: price not from its own menu`)
   }
@@ -378,4 +378,12 @@ test("a 'call' day reads as oysters that day with no times, and never counts as 
   const fri = openStatus(friday, at(5, 20))
   assert.match(formatOpen(fri), /Oysters today · call for times/)
   assert.equal(estimateHours({ ...friday, hours: ["call", null, "closed", "closed", "closed", "call", "closed"] }).hours?.[1], null)
+})
+
+test("a happy hour the restaurant's own page dropped shows 'call to confirm' at once, not as a live deal", () => {
+  const v = { ...(data.venues as Venue[]).find((x) => x.start && x.end)!, verified: "2026-12-07", hhUnconfirmed: true }
+  const f = freshen(v, new Date("2026-12-07T22:00:00Z"))
+  assert.equal(f.price, null)
+  assert.equal(f.start, null)
+  assert.ok(f.hhUnposted && f.hhStale)
 })

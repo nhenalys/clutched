@@ -40,6 +40,8 @@ export type Venue = {
   website?: string
   /** Pages on the restaurant's own site to always read (menus, happy hour), besides the ones it finds. */
   pages?: string[]
+  /** The restaurant's own page no longer shows this happy hour: show it as "call to confirm" right away. */
+  hhUnconfirmed?: boolean
   /** A happy hour the restaurant has, but whose times aren't posted. */
   hhUnposted?: string
   /** Set by freshen(): the happy hour hasn't been re-confirmed since this date ("Nov 1"). Never in deals.json. */
@@ -443,7 +445,7 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 export function freshen(venue: Venue, now: Date = new Date()): Venue {
   if (!venue.start || !venue.end || venue.days.length === 0) return venue
   const age = venue.verified ? daysSince(venue.verified, now) : Infinity
-  if (age <= DEAL_STALE_AFTER_DAYS) return venue
+  if (age <= DEAL_STALE_AFTER_DAYS && !venue.hhUnconfirmed) return venue
   const [, m, d] = (venue.verified ?? "").split("-").map(Number)
   const when = venue.verified && m ? `${MONTHS[m - 1]} ${d}` : "a while"
   const summary = [venue.deal, `${formatDays(venue.days)} ${formatRange(venue.start, venue.end)}`]

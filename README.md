@@ -65,6 +65,7 @@ Everything lives in `src/deals.json`. On GitHub, open the file, click the pencil
 - **After re-checking a spot,** set its `verified` to today. `"updated"` at the top is the oldest `verified` date; after 45 days the app warns visitors the info may be stale.
 - **New restaurant:** copy an entry, give it a unique `id`, leave out `lat`/`lng`. The robot maps it.
 - **Notable fact:** `lore` is one striking fact, under 7 words, shown on the card (e.g. "Invented charbroiled oysters."). Never a general description; leave it out if there's nothing remarkable.
+- **Happy hour gone from the restaurant's page?** Add `"hhUnconfirmed": true` and the app shows it as "call to confirm" instead of a live deal. The daily check removes it once the restaurant's own page shows the happy hour again.
 - **Never guess.** No posted price? `"price": null, "unit": "variable"` and the app says "Market price".
 - **Regular prices only show if they came from the restaurant itself:** `menu.checkedFrom` must be `"restaurant"` and `menu.checked` the date you read it. Prices copied from menu or review sites are hidden. The app never shows an estimate; with no posted price a card says "Market price" or "See menu". The latest full audit is `data/price-audit-2026-12-06.md`.
 
