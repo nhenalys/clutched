@@ -324,9 +324,11 @@ export default function OysterFinder() {
               Use my location
             </button>
           )}
-          <button type="button" className="mf-link" onClick={() => setSearchOpen((o) => !o)} aria-expanded={searchOpen}>
-            {searchOpen ? "Close" : "Change"}
-          </button>
+          {!searchOpen && (
+            <button type="button" className="mf-link" onClick={() => setSearchOpen(true)}>
+              Change
+            </button>
+          )}
         </div>
         {locateError && <p className="mf-alert">{locateMessage[locateError]}</p>}
         {searchOpen && <AddressSearch onPick={chooseOrigin} />}
