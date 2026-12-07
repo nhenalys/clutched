@@ -109,7 +109,7 @@ test("every mode lists every venue; open ones before closed ones", () => {
   const near = rank(all, "near")
   const firstClosed = near.findIndex((r) => r.open.state === "opens" && r.hh.state !== "now")
   if (firstClosed !== -1)
-    assert.ok(near.slice(firstClosed).every((r) => r.open.state === "opens"), "closed spots sink to the bottom")
+    assert.ok(near.slice(firstClosed).every((r) => r.open.state === "opens" || r.open.state === "callday"), "closed spots sink to the bottom")
 })
 
 test("happy mode: live specials, then later today, then everything else", () => {
@@ -190,7 +190,7 @@ test("data file is well formed (no invented fields, valid times and coordinates)
     if (v.price != null) assert.ok(v.start && v.deal, `${v.id} has a price but no happy hour window`)
     if (v.hours != null) {
       assert.equal(v.hours.length, 7, `${v.id} hours must list 7 days`)
-      for (const h of v.hours) assert.ok(h == null || h === "closed" || /^\d{2}:\d{2}-\d{2}:\d{2}(,\d{2}:\d{2}-\d{2}:\d{2})*$/.test(h), `${v.id} bad hours ${h}`)
+      for (const h of v.hours) assert.ok(h == null || h === "closed" || h === "call" || /^\d{2}:\d{2}-\d{2}:\d{2}(,\d{2}:\d{2}-\d{2}:\d{2})*$/.test(h), `${v.id} bad hours ${h}`)
       assert.ok(!("hoursEstimated" in v), `${v.id}: estimates are worked out in the app, never stored`)
     }
     if (v.shells != null) assert.ok(v.shells.via === "CRCL" && v.shells.source.startsWith("https://") && /^\d{4}-\d{2}-\d{2}$/.test(v.shells.checked), `${v.id} shells mark`)
@@ -303,7 +303,7 @@ test("every venue has hours for all seven days (real data)", () => {
   const venues = (data as { venues: Venue[] }).venues
   const gaps = venues.filter((v) => !v.hours || v.hours.length !== 7 || v.hours.includes(null)).map((v) => v.name)
   assert.deepEqual(gaps, [])
-  const bad = venues.flatMap((v) => (v.hours ?? []).filter((h) => h && h !== "closed" && !/^\d{2}:\d{2}-\d{2}:\d{2}(,\d{2}:\d{2}-\d{2}:\d{2})*$/.test(h)).map((h) => `${v.name}: ${h}`))
+  const bad = venues.flatMap((v) => (v.hours ?? []).filter((h) => h && h !== "closed" && h !== "call" && !/^\d{2}:\d{2}-\d{2}:\d{2}(,\d{2}:\d{2}-\d{2}:\d{2})*$/.test(h)).map((h) => `${v.name}: ${h}`))
   assert.deepEqual(bad, [])
 })
 
@@ -371,4 +371,14 @@ import { readFileSync } from "node:fs"
 test("the address/link refresh never wipes the restaurant check's verified stamp", () => {
   const src = readFileSync(new URL("../../scripts/refresh-data.mjs", import.meta.url), "utf8")
   assert.match(src, /data\.checks = \{\s*(\/\/.*\s*)?\.\.\.data\.checks/, "refresh-data.mjs must keep existing checks")
+})
+
+test("a 'call' day reads as oysters that day with no times, and never counts as open", () => {
+  const friday = { ...base, hours: ["closed", "closed", "closed", "closed", "closed", "call", "closed"] }
+  const tue = openStatus(friday, at(2, 13))
+  assert.equal(tue.state, "callday")
+  assert.match(formatOpen(tue), /Closed now · oysters Fri, call for times/)
+  const fri = openStatus(friday, at(5, 20))
+  assert.match(formatOpen(fri), /Oysters today · call for times/)
+  assert.equal(estimateHours({ ...friday, hours: ["call", null, "closed", "closed", "closed", "call", "closed"] }).hours?.[1], null)
 })

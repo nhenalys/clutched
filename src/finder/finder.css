@@ -1293,7 +1293,10 @@ a.mf-link {
 
   .mf-hh,
   .mf-modes,
+  .mf-picks-title,
   .mf-picks,
+  .mf-verified,
+  .mf-install,
   .mf-section,
   .mf-fresh {
     grid-column: 1;
@@ -1324,6 +1327,49 @@ a.mf-link {
     width: min(560px, 92vw);
     border: 2px solid var(--ink);
   }
+}
+
+/* Phones: a smaller Plate I and first-pick engraving, so the first oyster place shows on the first screen. */
+@media (max-width: 559px) {
+  .mf-plate {
+    width: min(54%, 230px);
+    margin-top: 10px;
+  }
+
+  .mf-pick-1 .mf-thumb {
+    width: 84px;
+  }
+}
+
+.mf-install {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.mf-share-icon {
+  display: inline-block;
+  width: 0.85em;
+  height: 1em;
+  vertical-align: -0.12em;
+}
+
+.mf-install p {
+  flex: 1 1 220px;
+  margin: 0;
+}
+
+.mf-picks-title {
+  margin: 6px 0 -4px;
+  font-size: 1.4rem;
 }
 
 /* ---------- Motion: only short, one-time moves when you tap. Nothing loops. ---------- */

@@ -100,6 +100,14 @@ function useMinuteClock() {
 // Closed now and hours-unknown places both sit in the "Closed now" section.
 const isClosed = notOpenNow
 
+/** Says why these three come first, so "Closest" never looks broken when an open place is farther away. */
+function picksTitle(mode: Mode, picks: Ranked[]) {
+  const allOpen = picks.every((r) => !isClosed(r))
+  if (mode === "happy") return "Happy hours first"
+  if (mode === "cheap") return "Cheapest today"
+  return allOpen ? "Open now, closest first" : "Open now or happy hour later, closest first"
+}
+
 /** A small engraving for each restaurant: an open half shell or a closed oyster, chosen per venue. */
 const thumb = (id: string, live: boolean) =>
   hash01(id) > 0.5
@@ -332,7 +340,6 @@ export default function OysterFinder() {
         </div>
         {locateError && <p className="mf-alert">{locateMessage[locateError]}</p>}
         {searchOpen && <AddressSearch onPick={chooseOrigin} />}
-        <Verified now={now} />
       </header>
 
       <button type="button" className={`mf-hh${live.length ? " is-live" : ""}`} onClick={() => choose("happy")}>
@@ -363,7 +370,12 @@ export default function OysterFinder() {
       </div>
 
       {picks.length > 0 && (
-        <ol className="mf-picks" aria-label="Top three">
+        <h2 className="mf-h2 mf-picks-title" id="mf-picks-title">
+          {picksTitle(mode, picks)}
+        </h2>
+      )}
+      {picks.length > 0 && (
+        <ol className="mf-picks" aria-labelledby="mf-picks-title">
           {picks.map((r, i) => (
             <PickCard
               key={`${mode}-${r.venue.id}`}
@@ -377,6 +389,9 @@ export default function OysterFinder() {
           ))}
         </ol>
       )}
+
+      <Verified now={now} />
+      <IphoneInstallTip />
 
       <div ref={mapRef} className="mf-map-anchor">
         <OysterMap items={mapItems} origin={origin} selectedId={selectedId} onSelect={open} expanded={mode === "map"} />
@@ -574,6 +589,45 @@ function PriceTag({ r }: { r: Ranked }) {
   )
 }
 
+const INSTALL_TIP_KEY = "clutched-install-tip-done"
+
+/** iPhones never offer to install a web app, so tell iPhone visitors once how to put Clutched on their Home Screen. */
+function IphoneInstallTip() {
+  const [show] = useState(() => {
+    try {
+      const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+      const installed = (navigator as Navigator & { standalone?: boolean }).standalone === true || window.matchMedia("(display-mode: standalone)").matches
+      return ios && !installed && localStorage.getItem(INSTALL_TIP_KEY) !== "1"
+    } catch {
+      return false
+    }
+  })
+  const [open, setOpen] = useState(show)
+  if (!open) return null
+  const done = () => {
+    try {
+      localStorage.setItem(INSTALL_TIP_KEY, "1")
+    } catch {
+      /* storage blocked */
+    }
+    setOpen(false)
+  }
+  return (
+    <aside className="mf-install" aria-label="Add Clutched to your Home Screen">
+      <p>
+        <b>Keep Clutched on your iPhone:</b> tap Share{" "}
+        <svg className="mf-share-icon" viewBox="0 0 20 24" aria-hidden="true" focusable="false">
+          <path d="M10 15V2M5.5 6.5 10 2l4.5 4.5M6.5 10H3v12h14V10h-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        , then <b>Add to Home Screen</b>.
+      </p>
+      <button type="button" className="mf-btn mf-btn-quiet" onClick={done}>
+        Got it
+      </button>
+    </aside>
+  )
+}
+
 /** Freshness guarantee: the date the restaurant sites were last read, promised every Monday & Thursday. */
 function Verified({ now }: { now: Date }) {
   const f = freshness((deals.checks as { verified?: { date: string } } | undefined)?.verified, now)
@@ -677,6 +731,7 @@ function weekHours(v: Venue) {
   const label = (h: string | null, d: number) => {
     if (h == null) return "call to check"
     if (h === "closed") return "closed"
+    if (h === "call") return "oysters, call for times"
     const text = h === "00:00-24:00" ? "open 24 hours" : windows(h).map(([a, b]) => formatRange(a, b)).join(", ")
     return v.hoursEstimated?.includes(d) ? `${text} (estimated)` : text
   }
@@ -774,7 +829,7 @@ function Detail({ r, saved, onClose, onShare, onSave }: { r: Ranked; saved: bool
               About {r.price.text.replace("~", "")} (estimate, {r.price.basis}). Not posted online, so call to confirm.
             </p>
           )}
-          {!menuPrice && !v.menu?.market && !(v.price != null && v.start) && r.price.kind !== "estimate" && <p>Prices not posted online.</p>}
+          {!menuPrice && !v.menu?.market && !(v.price != null && v.start) && r.price.kind !== "estimate" && !v.priceLabel && <p>Prices not posted online.</p>}
           {v.menu?.url && (
             <a className="mf-link" href={v.menu.url} target="_blank" rel="noreferrer">
               See menu ↗
@@ -795,7 +850,7 @@ function Detail({ r, saved, onClose, onShare, onSave }: { r: Ranked; saved: bool
           ) : (
             <p>Not posted online.</p>
           )}
-          {(hours.length === 0 || v.hours?.some((h) => h == null) || (v.hoursEstimated?.length ?? 0) > 0) && <Contact v={v} />}
+          {(hours.length === 0 || v.hours?.some((h) => h == null || h === "call") || (v.hoursEstimated?.length ?? 0) > 0) && <Contact v={v} />}
         </div>
         {v.note && <p className="mf-sheet-note">{v.note}</p>}
         {v.shells && (

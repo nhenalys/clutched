@@ -35,7 +35,7 @@ with sync_playwright() as p:
         n = rows.count()
         check(n == len(venues), f"[{label}] every venue has a card in the list ({n}/{len(venues)})")
         no_status = [rows.nth(i).locator(".mf-name").inner_text() for i in range(n)
-                     if not re.search(r"Open now|Closed now|Hours not listed|Hours: call ahead|Opens|opens", rows.nth(i).inner_text())]
+                     if not re.search(r"Open now|Closed now|Hours not listed|Hours: call ahead|Opens|opens|Oysters today", rows.nth(i).inner_text())]
         check(not no_status, f"[{label}] every row says open/closed/unknown {no_status[:5]}")
         page.close()
 
@@ -87,7 +87,7 @@ with sync_playwright() as p:
     cas = card_hours("Casamento")
     check("2\u00a0pm, 5:30" in cas or "2 pm, 5:30" in cas, f"split day shows lunch and dinner ({cas!r})")
     lbt = card_hours("Le Bon Temps")
-    check("24 hours" in lbt, f"open-all-day reads as 24 hours ({lbt!r})")
+    check("Fri" in lbt and "call for times" in lbt and "24 hours" not in lbt, f"Friday-only oysters read as Friday, no times ({lbt!r})")
     b.close()
 
 print("\nFAILURES:", len(fails) if fails else "none")

@@ -24,6 +24,8 @@ export type Venue = {
    * all day, "closed", or null when the hours aren't published. Omit the field if no hours are known.
    */
   hours?: (string | null)[] | null
+  /** Shown instead of a price when the restaurant's own deal isn't a price per oyster ("Free on Fridays"). Never an estimate. */
+  priceLabel?: string
   /** Where the hours came from (the restaurant's own page whenever it posts them). */
   hoursSource?: string
   /** Set by estimateHours(): days whose hours were copied from another day. Never in deals.json. */
@@ -73,6 +75,7 @@ export type PriceTag =
   | { kind: "dish"; text: string; perOyster: null }
   | { kind: "estimate"; text: string; perOyster: number | null; basis: string }
   | { kind: "none"; text: string; perOyster: null }
+  | { kind: "label"; text: string; perOyster: null }
 
 export type Coordinates = { lat: number; lng: number }
 export type Mode = "near" | "happy" | "cheap" | "map"
@@ -88,6 +91,7 @@ export type HappyHour =
 export type OpenStatus =
   | { state: "open"; until: string; closesIn: number; allDay?: boolean; estimated?: boolean }
   | { state: "opens"; at: string; dayOffset: number; day: number; estimated?: boolean }
+  | { state: "callday"; dayOffset: number; day: number }
   | { state: "unknown" }
 
 export type Ranked = {
@@ -163,6 +167,8 @@ export const windows = (entry: string): [string, string][] =>
   entry.split(",").map((w) => w.trim().split("-") as [string, string])
 
 const ALL_DAY = "00:00-24:00"
+/** Oysters that day, but no times posted (e.g. Le Bon Temps' free Friday oysters). */
+export const CALL_DAY = "call"
 
 /**
  * Fill in days whose hours aren't published (null) by copying the nearest earlier day that's open,
@@ -172,7 +178,7 @@ const ALL_DAY = "00:00-24:00"
 export function estimateHours(venue: Venue): Venue {
   const hours = venue.hours
   if (!hours || hours.length !== 7 || !hours.includes(null)) return venue
-  const isOpen = (h: string | null | undefined): h is string => h != null && h !== "closed"
+  const isOpen = (h: string | null | undefined): h is string => h != null && h !== "closed" && h !== CALL_DAY
   if (!hours.some(isOpen)) return venue
   const filled = [...hours]
   const estimated: number[] = []
@@ -195,6 +201,7 @@ export function openStatus(venue: Venue, clock: NolaClock): OpenStatus {
   if (!hours || hours.length !== 7) return { state: "unknown" }
   const est = (day: number) => (venue.hoursEstimated?.includes(day) ? { estimated: true } : {})
   const today = hours[clock.day]
+  if (today === CALL_DAY) return { state: "callday", dayOffset: 0, day: clock.day }
   if (today && today !== "closed") {
     if (today === ALL_DAY) return { state: "open", until: "24:00", closesIn: 1440 - clock.minutes, allDay: true, ...est(clock.day) }
     for (const [a, b] of windows(today)) {
@@ -203,7 +210,7 @@ export function openStatus(venue: Venue, clock: NolaClock): OpenStatus {
     }
   }
   const prev = hours[yesterday(clock.day)]
-  if (prev && prev !== "closed" && prev !== ALL_DAY) {
+  if (prev && prev !== "closed" && prev !== ALL_DAY && prev !== CALL_DAY) {
     for (const [a, b] of windows(prev)) {
       const [, e] = span(a, b)
       if (e > 1440 && clock.minutes < e - 1440)
@@ -215,6 +222,10 @@ export function openStatus(venue: Venue, clock: NolaClock): OpenStatus {
     const entry = hours[day]
     if (entry == null) return { state: "unknown" }
     if (entry === "closed") continue
+    if (entry === CALL_DAY) {
+      if (offset === 0) continue
+      return { state: "callday", dayOffset: offset, day }
+    }
     for (const [a, b] of windows(entry)) {
       const [s] = span(a, b)
       if (offset === 0 && s <= clock.minutes) continue
@@ -277,7 +288,7 @@ const byMiles = (a: Ranked, b: Ranked) =>
   (a.miles ?? Infinity) - (b.miles ?? Infinity) || a.venue.name.localeCompare(b.venue.name)
 
 /** Open now first, then closed (with a known opening time), then unknown hours. Every mode lists every venue. */
-const openRank = (r: Ranked) => (r.open.state === "open" || r.hh.state === "now" ? 0 : r.open.state === "opens" ? 1 : 2)
+const openRank = (r: Ranked) => (r.open.state === "open" || r.hh.state === "now" ? 0 : r.open.state === "opens" || r.open.state === "callday" ? 1 : 2)
 
 /** Not confirmed open right now: closed, or hours unknown. A live happy hour counts as open. */
 export const notOpenNow = (r: Ranked) => r.open.state !== "open" && r.hh.state !== "now"
@@ -399,6 +410,10 @@ export function formatOpen(open: OpenStatus): string {
     }
     case "opens":
       return `Closed now · opens ${open.dayOffset === 0 ? "" : open.dayOffset === 1 ? "tomorrow " : `${DAY_NAMES[open.day]} `}${formatTime(open.at)}${open.estimated ? " (est.)" : ""}`
+    case "callday":
+      return open.dayOffset === 0
+        ? "Oysters today · call for times"
+        : `Closed now · oysters ${open.dayOffset === 1 ? "tomorrow" : DAY_NAMES[open.day]}, call for times`
     default:
       return "Hours not listed"
   }
@@ -544,6 +559,7 @@ export function priceTag(venue: Venue, hh: HappyHour, model?: PriceModel): Price
     const text = formatPrice(venue)!.replace(" ea", " each").replace(" / 6", " for 6").replace(" / 12", " a dozen")
     return { kind: "happy", text, perOyster: perOyster(venue) }
   }
+  if (venue.priceLabel) return { kind: "label", text: venue.priceLabel, perOyster: null }
   const per = menuPerOyster(venue.menu)
   if (per != null) return { kind: "menu", text: formatMenuPrice(venue.menu)!, perOyster: per }
   if (!model) {
