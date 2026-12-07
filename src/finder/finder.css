@@ -248,7 +248,7 @@
 
 .mf-plate {
   grid-area: 1 / 1;
-  justify-self: end;
+  justify-self: center;
   width: min(78%, 400px);
   margin: 26px 0 0;
 }
