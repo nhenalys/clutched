@@ -63,9 +63,10 @@ Everything lives in `src/deals.json`. On GitHub, open the file, click the pencil
 - **`note`** shows on the details screen. Use it for things like "Bar areas only" or a happy hour whose times aren't posted.
 - **`source`** is the page you checked; **`verified`** is the date you checked it.
 - **After re-checking a spot,** set its `verified` to today. `"updated"` at the top is the oldest `verified` date; after 45 days the app warns visitors the info may be stale.
-- **New restaurant:** copy an entry, give it a unique `id` and leave out `lat`/`lng`. The robot maps it.
-- **Specialty:** `lore` is one striking fact, under 7 words, shown on the card (e.g. "Invented charbroiled oysters."). Never a general description. Leave it out if there's nothing remarkable.
-- **No posted price?** Set `"price": null, "unit": "variable"`. Don't type in a guess: the app works out its own ~ estimate and labels it.
+- **New restaurant:** copy an entry, give it a unique `id`, leave out `lat`/`lng`. The robot maps it.
+- **Notable fact:** `lore` is one striking fact, under 7 words, shown on the card (e.g. "Invented charbroiled oysters."). Never a general description; leave it out if there's nothing remarkable.
+- **Never guess.** No posted price? `"price": null, "unit": "variable"` and the app says "Market price".
+- **Regular prices only show if they came from the restaurant itself:** `menu.checkedFrom` must be `"restaurant"` and `menu.checked` the date you read it. Prices copied from menu or review sites are hidden. The app never shows an estimate; with no posted price a card says "Market price" or "See menu". The latest full audit is `data/price-audit-2026-12-06.md`.
 
 ### Keeping deals fresh (automatic)
 
