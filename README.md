@@ -115,7 +115,7 @@ It never touches prices, deals or times. The daily restaurant check handles thos
 
 ## Going live
 
-Live at **https://nhenia.github.io/moystermoi/**. Every change saved to `main` is tested and republished automatically (`.github/workflows/deploy-pages.yml`).
+Live at **https://nhenalys.github.io/clutchedoystersnola/**. Every change saved to `main` is tested and republished automatically (`.github/workflows/deploy-pages.yml`).
 
 If the site ever stops updating, check that repo **Settings → Pages → Source** says **GitHub Actions**.
 
