@@ -1,8 +1,8 @@
-# Daily restaurant check: 2026-12-07
+# Daily restaurant check: 2026-12-08
 
 Read each restaurant's own website (no AI). 49 restaurants: 43 sites read, 6 couldn't be read.
 
-**Prices:** every price and happy-hour time we show is still printed word for word at 19 places. The site now says "Verified 2026-12-07".
+**Prices:** every price and happy-hour time we show is still printed word for word at 19 places. The site now says "Verified 2026-12-08".
 
 **Hours:** opening and closing times all found on the page at 38 places.
 
@@ -11,28 +11,32 @@ Read each restaurant's own website (no AI). 49 restaurants: 43 sites read, 6 cou
 Check these and update src/deals.json:
 
 - **Mr. Ed's Oyster Bar**: raw half dozen, raw dozen, chargrilled half dozen, chargrilled dozen
-- **New Orleans Creole Cookery**: raw half dozen, chargrilled dozen
 - **Desire Oyster Bar**: happy hour price
+- **New Orleans Creole Cookery**: raw half dozen, chargrilled dozen
 - **Red Fish Grill**: raw dozen
-- **Basin Seafood & Spirits**: happy hour price, raw half dozen, raw dozen, chargrilled half dozen, chargrilled dozen
 - **Superior Seafood & Oyster Bar**: happy hour price
+- **Basin Seafood & Spirits**: happy hour price, raw half dozen, raw dozen, chargrilled half dozen, chargrilled dozen
 - **Boil Seafood House**: happy hour price, happy hour times, raw half dozen, chargrilled half dozen, chargrilled dozen
-- **The Salted Pearl (St. Roch Market)**: happy hour price, happy hour times
 - **Monday Restaurant & Bar**: happy hour price
+- **The Salted Pearl (St. Roch Market)**: happy hour price, happy hour times
 
 ## Pages that changed since the last check
 
 - **Bourbon House**: [page](https://www.bourbonhouse.com/)
 - **Felix's Lakefront**: [page](https://felixs.com/)
-- **New Orleans Creole Cookery**: [page](https://neworleanscreolecookery.com/)
 - **Desire Oyster Bar**: [page](https://www.sonesta.com/hotels/la3949-royal-sonesta-new-orleans/dining/desire-oyster-bar)
 - **Red Fish Grill**: [page](https://www.redfishgrill.com/)
-- **Oceana Grill**: [page](https://www.oceanagrill.com/)
 - **Drago's**: [page](https://www.dragosrestaurant.com/)
+- **Oceana Grill**: [page](https://www.oceanagrill.com/)
 - **Pêche**: [page](https://www.pecherestaurant.com/)
+- **Trenasse**: [page](https://trenasse.com/)
+- **Sidecar Patio & Oyster Bar**: [page](https://sidecarnola.com/)
+- **Neyow's Creole Cafe**: [page](https://www.neworleans.neyows.com/)
 - **Porgy's Seafood Market**: [page](https://porgysseafood.com/)
 - **Holywater**: [page](https://crew.fun/holywater-nola)
+- **Mosquito Supper Club**: [page](https://mosquitosupperclub.squarespace.com/)
 - **Le Bon Temps Roulé**: [page](https://lbtrnola.com/)
+- **Seawitch Restaurant & Oyster Bar**: [page](https://seawitch-nola.com/)
 
 ## Couldn't read (data left as it was)
 
@@ -47,8 +51,8 @@ Check these and update src/deals.json:
 
 - New Orleans Creole Cookery: 21:00
 - Boil Seafood House: 21:00
-- The Salted Pearl (St. Roch Market): 11:00, 21:00, 22:00
 - Monday Restaurant & Bar: 21:00
+- The Salted Pearl (St. Roch Market): 11:00, 21:00, 22:00
 - Le Bon Temps Roulé: call
 
 </details>
