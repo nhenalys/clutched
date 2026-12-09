@@ -2752,6 +2752,46 @@
       "lat": 29.95244,
       "lng": -90.06764,
       "geocoded": "census"
+    },
+    {
+      "id": "katies",
+      "name": "Katie's Restaurant & Bar",
+      "area": "Mid-City",
+      "address": "3701 Iberville St, New Orleans, LA",
+      "kind": [
+        "chargrilled"
+      ],
+      "price": 18,
+      "unit": "dozen",
+      "deal": "$18 chargrilled dozen",
+      "days": [
+        2
+      ],
+      "start": "17:00",
+      "end": "21:00",
+      "hours": [
+        "10:00-17:00",
+        "11:00-21:00",
+        "11:00-21:00",
+        "11:00-21:00",
+        "11:00-21:00",
+        "11:00-22:00",
+        "11:00-22:00"
+      ],
+      "note": "Oyster Night, Tuesdays from 5 pm.",
+      "source": "https://www.katiesinmidcity.com/",
+      "verified": "2026-12-08",
+      "menu": {
+        "url": "https://www.katiesinmidcity.com/main-menu",
+        "checked": "2026-12-08",
+        "checkedFrom": "restaurant"
+      },
+      "phone": "(504) 488-6582",
+      "website": "https://www.katiesinmidcity.com/",
+      "hoursSource": "https://www.katiesinmidcity.com/",
+      "pages": [
+        "https://www.katiesinmidcity.com/main-menu"
+      ]
     }
   ],
   "checks": {
