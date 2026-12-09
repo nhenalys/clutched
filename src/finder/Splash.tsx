@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 
-// The opening screen: Nhen's oyster film full-bleed, "Clutched" huge on top, "New Orleans Oyster Guide" under it.
+// The opening screen: Nhen's oyster film full-bleed, "Clutched" huge on top, "New Orleans Oyster Bars" under it.
 // It never stands between a tourist and a restaurant for long:
 //  - tap anywhere (or the Enter button) to go straight in;
 //  - it plays the whole film once (10s), then leaves on its own;
@@ -73,7 +73,7 @@ export function Splash() {
   if (!show) return null
 
   return (
-    <div className={`cl-splash${leaving ? " is-leaving" : ""}`} onClick={leave} role="dialog" aria-modal="true" aria-label="Clutched, New Orleans Oyster Guide">
+    <div className={`cl-splash${leaving ? " is-leaving" : ""}`} onClick={leave} role="dialog" aria-modal="true" aria-label="Clutched, New Orleans Oyster Bars">
       {still ? (
         <img className="cl-splash-film" src={`${base}art/clutched-splash.jpg`} alt="" />
       ) : (
@@ -99,7 +99,7 @@ export function Splash() {
             </span>
           ))}
         </h1>
-        <p className="cl-splash-sub">New Orleans Oyster Guide</p>
+        <p className="cl-splash-sub">New Orleans Oyster Bars</p>
       </div>
       <button ref={enterRef} type="button" className="cl-splash-enter" onClick={leave}>
         Enter

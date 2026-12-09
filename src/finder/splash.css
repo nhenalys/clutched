@@ -133,7 +133,7 @@ html.cl-splash-on body {
   color: #0b0708;
   font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
   font-weight: 700;
-  /* sized so "New Orleans Oyster Guide" fits on one line down to a 320px phone */
+  /* sized so "New Orleans Oyster Bars" fits on one line down to a 320px phone */
   font-size: clamp(0.8rem, 3.7vw, 1.9rem);
   letter-spacing: clamp(0.12em, 0.5vw, 0.22em);
   text-transform: uppercase;
