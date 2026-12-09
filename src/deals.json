@@ -2791,18 +2791,26 @@
       "hoursSource": "https://www.katiesinmidcity.com/",
       "pages": [
         "https://www.katiesinmidcity.com/main-menu"
-      ]
+      ],
+      "lat": 29.97296,
+      "lng": -90.09598,
+      "geocoded": "census"
     }
   ],
   "checks": {
-    "ranAt": "2026-12-08",
+    "ranAt": "2026-12-09",
     "brokenLinks": [
       "seaworthy",
       "fives",
       "dragos",
       "peche",
+      "sidecar",
+      "pigeon-whale",
+      "blue-crab",
       "antoines",
+      "arnauds",
       "deanies",
+      "bon-temps",
       "coterie",
       "poseidon",
       "marriott-canal"
