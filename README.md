@@ -1,6 +1,6 @@
 # Clutched
 
-*New Orleans Pearls*
+*New Orleans Oyster Guide*
 
 Cheap oysters near you in New Orleans, in under a minute from opening the app to walking out the door.
 
@@ -16,7 +16,7 @@ You can compare the numbers that decide where you go: price per oyster, half-doz
 
 And it shouldn't look like Yelp with a shell icon. Clutched is meant to feel like a naturalist's instrument for one job:
 
-- **The opening.** Nhen's own oyster film plays once, full screen, with "Clutched" set huge in Jacquard 24 and "New Orleans Pearls" underneath. Tap anywhere to skip it. It plays once per visit, and with "reduce motion" on you get a still instead.
+- **The opening.** Nhen's own oyster film plays once, full screen, with "Clutched" set huge in Jacquard 24 and "New Orleans Oyster Guide" underneath. Tap anywhere to skip it. It plays once per visit, and with "reduce motion" on you get a still instead.
 - **Plate I.** New Orleans drawn as an oyster shell in the style of an old engraving. The shell's growth rings double as contour lines, the Mississippi crescent cuts across the lip, and Lake Pontchartrain is hatched water at the hinge. Every oyster bar sits on the shell as a pearl in its real position.
 - **The logotype.** Bodoni, with that oyster standing in for the "o". Light mode is ink on pearl paper; dark mode is white-line scratchboard. Nothing loops.
 
