@@ -1,8 +1,8 @@
-# Daily restaurant check: 2026-12-11
+# Daily restaurant check: 2026-12-12
 
 Read each restaurant's own website (no AI). 50 restaurants: 43 sites read, 7 couldn't be read.
 
-**Prices:** every price and happy-hour time we show is still printed word for word at 19 places. The site now says "Verified 2026-12-11".
+**Prices:** every price and happy-hour time we show is still printed word for word at 19 places. The site now says "Verified 2026-12-12".
 
 **Hours:** opening and closing times all found on the page at 38 places.
 
@@ -23,19 +23,21 @@ Check these and update src/deals.json:
 ## Pages that changed since the last check
 
 - **Bourbon House**: [page](https://www.bourbonhouse.com/)
-- **Felix's Restaurant & Oyster Bar**: [page](https://felixs.com/)
 - **Seaworthy**: [page](https://seaworthynola.com/)
 - **Desire Oyster Bar**: [page](https://www.sonesta.com/hotels/la3949-royal-sonesta-new-orleans/dining/desire-oyster-bar)
 - **Felix's Lakefront**: [page](https://felixs.com/)
+- **Felix's Restaurant & Oyster Bar**: [page](https://felixs.com/)
 - **Red Fish Grill**: [page](https://www.redfishgrill.com/)
+- **Oceana Grill**: [page](https://www.oceanagrill.com/)
+- **Drago's**: [page](https://www.dragosrestaurant.com/hilton-riverside-new-orleans-menu)
 - **Chemin à la Mer**: [page](https://www.cheminalamer.com/)
-- **Pêche**: [page](https://www.pecherestaurant.com/)
+- **Trenasse**: [page](https://trenasse.com/)
 - **Sidecar Patio & Oyster Bar**: [page](https://sidecarnola.com/)
-- **Neyow's Creole Cafe**: [page](https://www.neworleans.neyows.com/)
 - **Holywater**: [page](https://crew.fun/holywater-nola)
 - **Le Bon Temps Roulé**: [page](https://lbtrnola.com/)
 - **Mosquito Supper Club**: [page](https://mosquitosupperclub.squarespace.com/)
 - **Seawitch Restaurant & Oyster Bar**: [page](https://seawitch-nola.com/)
+- **Katie's Restaurant & Bar**: [page](https://www.katiesinmidcity.com/)
 
 ## Couldn't read (data left as it was)
 
