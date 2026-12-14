@@ -1,8 +1,12 @@
-# Shell-giving check: 2026-12-07
+# Shell-giving check: 2026-12-14
 
 Do these restaurants give their oyster shells back to the coast, or work with the charities that do? (No AI.)
 
-**CRCL's shell-recycling list** ([read it](https://crcl.org/osrp-restaurants)): 18 of our 49 restaurants are on it. The app shows them as giving their shells back.
+**CRCL's shell-recycling list** ([read it](https://crcl.org/osrp-restaurants)): 19 of our 50 restaurants are on it. The app shows them as giving their shells back.
+
+## Newly on the list
+
+- **Katie's Restaurant & Bar**
 
 ## On the list
 
@@ -24,6 +28,7 @@ Do these restaurants give their oyster shells back to the coast, or work with th
 - Porgy's Seafood Market
 - Neyow's Creole Cafe
 - Deanie's Seafood
+- Katie's Restaurant & Bar
 
 ## Another branch is on the list, not this one
 
@@ -35,16 +40,15 @@ Worth asking whether this location recycles too:
 
 Read these by hand. The app doesn't change from them.
 
+- **Seaworthy**: "…You know? At Seaworthy, our oyster shells don’t end up in the trash. We partner with the Coalition to Restore Coastal Louisiana (CRCL) through its Oyster Shell Recycling Program, which collects shells from participati…" ([page](https://seaworthynola.com/contact/))
 - **Bourbon House**: "…s dishes at New Orleans' premier oyster bar and seafood restaurant. VIEW MENU OYSTER SHELL RECYCLING Bourbon House, located in New Orleans on world famous Bourbon St. serves hundreds of tho…" ([page](https://www.bourbonhouse.com/))
 - **Bourbon House**: "…LOCATION RESERVATIONS GIFT CARDS Main content starts here, tab to start navigating OYSTER SHELL RECYCLING In partnership with the Coalition to Restore Coastal Louisiana (CRCL), Bourbon House re…" ([page](https://www.bourbonhouse.com/oyster-shell-recycling/))
-- **Seaworthy**: "…You know? At Seaworthy, our oyster shells don’t end up in the trash. We partner with the Coalition to Restore Coastal Louisiana (CRCL) through its Oyster Shell Recycling Program, which collects shells from participati…" ([page](https://seaworthynola.com/contact/))
 - **Red Fish Grill**: "…nsecutive years at the Po-Boy Festival. We Recycle Red Fish Grill supports the Oyster Shell Recycling Program of the Coalition to Restore Coastal Louisiana. CRCL collects, cures, and bags oys…" ([page](https://www.redfishgrill.com/the-oyster-bar/))
-- **Red Fish Grill**: "…inspired, locally-sourced cuisine. FARMERS & FRIENDS Red Fish Grill contributes to the Coalition to Restore Coastal Louisiana through their Oyster Shell Recycling Program. Read more about what they're doing to help…" ([page](https://www.redfishgrill.com/menus/))
+- **Red Fish Grill**: "…inspired, locally-sourced cuisine. FARMERS & FRIENDS Red Fish Grill contributes to the Coalition to Restore Coastal Louisiana through their Oyster Shell Recycling Program. Read more about oyster shell recycling (ope…" ([page](https://www.redfishgrill.com/menus/))
 
 <details><summary>Sites that couldn't be read</summary>
 
-- Pêche: https://www.pecherestaurant.com/: the site showed a bot check (not bypassed)
-- Porgy's Seafood Market: https://porgysseafood.com/: the site showed a bot check (not bypassed)
+- Basin Seafood & Spirits: https://basinneworleans.com/: HTTP 404
 - Coterie Restaurant & Oyster Bar: https://coterienola.com/: page.goto: net::ERR_CERT_COMMON_NAME_INVALID at https://coterienola.com/
 - Poseidon Oyster & Sushi Bar: no own website on file
 - New Orleans Marriott lobby bar: https://www.marriott.com/en-us/hotels/msyla-new-orleans-marriott/overview/: the site showed a bot check (not bypassed)
