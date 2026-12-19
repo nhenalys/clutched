@@ -2803,16 +2803,19 @@
     }
   ],
   "checks": {
-    "ranAt": "2026-12-18",
+    "ranAt": "2026-12-19",
     "brokenLinks": [
       "seaworthy",
       "fives",
       "dragos",
       "peche",
+      "sidecar",
       "basin",
+      "pigeon-whale",
       "blue-crab",
-      "antoines",
+      "arnauds",
       "deanies",
+      "bon-temps",
       "coterie",
       "poseidon",
       "marriott-canal"
