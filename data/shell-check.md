@@ -1,12 +1,8 @@
-# Shell-giving check: 2026-12-14
+# Shell-giving check: 2026-12-21
 
 Do these restaurants give their oyster shells back to the coast, or work with the charities that do? (No AI.)
 
 **CRCL's shell-recycling list** ([read it](https://crcl.org/osrp-restaurants)): 19 of our 50 restaurants are on it. The app shows them as giving their shells back.
-
-## Newly on the list
-
-- **Katie's Restaurant & Bar**
 
 ## On the list
 
@@ -48,7 +44,10 @@ Read these by hand. The app doesn't change from them.
 
 <details><summary>Sites that couldn't be read</summary>
 
+- Otis: https://otisseafood.com/: page.goto: net::ERR_EMPTY_RESPONSE at https://otisseafood.com/
+- Acme Oyster House: https://www.acmeoyster.com/: page.goto: net::ERR_EMPTY_RESPONSE at https://www.acmeoyster.com/
 - Basin Seafood & Spirits: https://basinneworleans.com/: HTTP 404
+- Casamento's: https://casamentosrestaurant.com/: page.goto: net::ERR_EMPTY_RESPONSE at https://casamentosrestaurant.com/; https://casamentosrestaurant.com/menu/: page.goto: net::ERR_EMPTY_RESPONSE at https://casamentosrestaurant.com/menu/
 - Coterie Restaurant & Oyster Bar: https://coterienola.com/: page.goto: net::ERR_CERT_COMMON_NAME_INVALID at https://coterienola.com/
 - Poseidon Oyster & Sushi Bar: no own website on file
 - New Orleans Marriott lobby bar: https://www.marriott.com/en-us/hotels/msyla-new-orleans-marriott/overview/: the site showed a bot check (not bypassed)
