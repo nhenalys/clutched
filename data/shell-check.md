@@ -1,4 +1,4 @@
-# Shell-giving check: 2026-12-21
+# Shell-giving check: 2026-12-28
 
 Do these restaurants give their oyster shells back to the coast, or work with the charities that do? (No AI.)
 
