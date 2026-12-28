@@ -1,8 +1,8 @@
-# Daily restaurant check: 2026-12-27
+# Daily restaurant check: 2026-12-28
 
 Read each restaurant's own website (no AI). 50 restaurants: 42 sites read, 8 couldn't be read.
 
-**Prices:** every price and happy-hour time we show is still printed word for word at 19 places. The site now says "Verified 2026-12-27".
+**Prices:** every price and happy-hour time we show is still printed word for word at 19 places. The site now says "Verified 2026-12-28".
 
 **Hours:** opening and closing times all found on the page at 39 places.
 
@@ -16,17 +16,20 @@ Check these and update src/deals.json:
 - **Red Fish Grill**: raw dozen
 - **Boil Seafood House**: happy hour price, happy hour times, raw half dozen, chargrilled half dozen, chargrilled dozen
 - **Superior Seafood & Oyster Bar**: happy hour price
-- **The Salted Pearl (St. Roch Market)**: happy hour price, happy hour times
 - **Monday Restaurant & Bar**: happy hour price
+- **The Salted Pearl (St. Roch Market)**: happy hour price, happy hour times
 
 ## Pages that changed since the last check
 
 - **Bourbon House**: [page](https://www.bourbonhouse.com/)
 - **Desire Oyster Bar**: [page](https://www.sonesta.com/hotels/la3949-royal-sonesta-new-orleans/dining/desire-oyster-bar)
 - **Felix's Lakefront**: [page](https://felixs.com/)
+- **Felix's Restaurant & Oyster Bar**: [page](https://felixs.com/)
+- **New Orleans Creole Cookery**: [page](https://neworleanscreolecookery.com/)
 - **Red Fish Grill**: [page](https://www.redfishgrill.com/)
-- **Drago's**: [page](https://www.dragosrestaurant.com/hilton-riverside-new-orleans-menu)
+- **Drago's**: [page](https://www.dragosrestaurant.com/)
 - **Sidecar Patio & Oyster Bar**: [page](https://sidecarnola.com/)
+- **Maria's Oyster & Wine Bar**: [page](https://www.mariasoysterbar.com/)
 - **Pigeon & Whale**: [page](https://www.pigeonandwhalenola.com/)
 - **Monday Restaurant & Bar**: [page](https://mondaynola.com/)
 - **Holywater**: [page](https://crew.fun/holywater-nola)
@@ -35,11 +38,11 @@ Check these and update src/deals.json:
 
 ## Couldn't read (data left as it was)
 
-- **Otis**: https://otisseafood.com/: page.goto: Timeout 30000ms exceeded.
-- **Acme Oyster House**: https://www.acmeoyster.com/: page.goto: Timeout 30000ms exceeded.
+- **Otis**: https://otisseafood.com/: page.goto: net::ERR_EMPTY_RESPONSE at https://otisseafood.com/
+- **Acme Oyster House**: https://www.acmeoyster.com/: page.goto: net::ERR_EMPTY_RESPONSE at https://www.acmeoyster.com/
 - **Basin Seafood & Spirits**: https://basinneworleans.com/: HTTP 404
+- **Casamento's**: https://casamentosrestaurant.com/: page.goto: net::ERR_EMPTY_RESPONSE at https://casamentosrestaurant.com/; https://casamentosrestaurant.com/menu/: page.goto: net::ERR_EMPTY_RESPONSE at https://casamentosrestaurant.com/menu/
 - **Porgy's Seafood Market**: https://porgysseafood.com/: the site showed a bot check (not bypassed)
-- **Casamento's**: https://casamentosrestaurant.com/: page.goto: Timeout 30000ms exceeded.; https://casamentosrestaurant.com/menu/: page.goto: Timeout 30000ms exceeded.
 - **Coterie Restaurant & Oyster Bar**: https://coterienola.com/: page.goto: net::ERR_CERT_COMMON_NAME_INVALID at https://coterienola.com/
 - **Poseidon Oyster & Sushi Bar**: no own website on file
 - **New Orleans Marriott lobby bar**: https://www.marriott.com/en-us/hotels/msyla-new-orleans-marriott/overview/: the site showed a bot check (not bypassed)
