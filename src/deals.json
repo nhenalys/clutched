@@ -2803,7 +2803,7 @@
     }
   ],
   "checks": {
-    "ranAt": "2026-12-31",
+    "ranAt": "2027-01-01",
     "brokenLinks": [
       "seaworthy",
       "fives",
@@ -2812,6 +2812,7 @@
       "basin",
       "blue-crab",
       "antoines",
+      "holywater",
       "deanies",
       "coterie",
       "poseidon",
