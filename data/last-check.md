@@ -1,8 +1,8 @@
-# Daily restaurant check: 2026-12-31
+# Daily restaurant check: 2027-01-01
 
 Read each restaurant's own website (no AI). 50 restaurants: 42 sites read, 8 couldn't be read.
 
-**Prices:** every price and happy-hour time we show is still printed word for word at 19 places. The site now says "Verified 2026-12-31".
+**Prices:** every price and happy-hour time we show is still printed word for word at 19 places. The site now says "Verified 2027-01-01".
 
 **Hours:** opening and closing times all found on the page at 39 places.
 
@@ -16,23 +16,26 @@ Check these and update src/deals.json:
 - **Red Fish Grill**: raw dozen
 - **Boil Seafood House**: happy hour price, happy hour times, raw half dozen, chargrilled half dozen, chargrilled dozen
 - **Superior Seafood & Oyster Bar**: happy hour price
-- **The Salted Pearl (St. Roch Market)**: happy hour price, happy hour times
 - **Monday Restaurant & Bar**: happy hour price
+- **The Salted Pearl (St. Roch Market)**: happy hour price, happy hour times
 
 ## Pages that changed since the last check
 
-- **Luke**: [page](https://www.lukeneworleans.com/)
 - **Bourbon House**: [page](https://www.bourbonhouse.com/)
 - **Desire Oyster Bar**: [page](https://www.sonesta.com/hotels/la3949-royal-sonesta-new-orleans/dining/desire-oyster-bar)
 - **Red Fish Grill**: [page](https://www.redfishgrill.com/)
 - **Drago's**: [page](https://www.dragosrestaurant.com/hilton-riverside-new-orleans-menu)
-- **Pêche**: [page](https://www.pecherestaurant.com/)
+- **Royal House**: [page](https://royalhouserestaurant.com/)
+- **Trenasse**: [page](https://trenasse.com/)
 - **Sidecar Patio & Oyster Bar**: [page](https://sidecarnola.com/)
+- **Maria's Oyster & Wine Bar**: [page](https://www.mariasoysterbar.com/)
+- **Superior Seafood & Oyster Bar**: [page](https://superiorseafoodnola.com/)
+- **Cooter Brown's**: [page](https://www.cooterbrowns.com/)
 - **Monday Restaurant & Bar**: [page](https://mondaynola.com/)
-- **Restaurant R'evolution**: [page](https://revolutionnola.com/)
 - **Neyow's Creole Cafe**: [page](https://www.neworleans.neyows.com/)
 - **Holywater**: [page](https://crew.fun/holywater-nola)
 - **Mosquito Supper Club**: [page](https://mosquitosupperclub.squarespace.com/)
+- **Deanie's Seafood**: [page](https://deanies.com/)
 - **Seawitch Restaurant & Oyster Bar**: [page](https://seawitch-nola.com/)
 
 ## Couldn't read (data left as it was)
